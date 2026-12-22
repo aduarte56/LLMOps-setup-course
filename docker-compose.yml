@@ -32,7 +32,8 @@ services:
       mlflow:
         condition: service_healthy
       mlflow-init:
-        condition: service_completed_successfully
+        condition: service_started
+        # service_completed_successfully
     volumes:
       - .:/app
       - ./mlflow-data:/mlflow-data
@@ -73,8 +74,9 @@ services:
     depends_on:
       mlflow:
         condition: service_healthy
-      mlflow-init:
-        condition: service_completed_successfully
+      mlflow-init: 
+        condition: service_started
+        #service_completed_successfully
     # Health check
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/readiness')"]
