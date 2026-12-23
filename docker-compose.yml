@@ -47,11 +47,11 @@ services:
       mlflow:
         condition: service_healthy
       mlflow-init:
-        condition: service_completed_successfully
+        condition: service_started #service_completed_successfully
       qdrant:
         condition: service_healthy
       qdrant-init:
-        condition: service_completed_successfully
+        condition: service_started #service_completed_successfully
       tei-embeddings:
         condition: service_healthy
     volumes:
@@ -119,11 +119,11 @@ services:
       - llmops-network
     depends_on:
       mlflow-init:
-        condition: service_completed_successfully
+        condition: service_started # service_completed_successfully
       tei-embeddings:
         condition: service_healthy
       qdrant-init:
-        condition: service_completed_successfully
+        condition: service_started #service_completed_successfully
     # Health check
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4000/health/readiness')"]
